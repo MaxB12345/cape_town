@@ -3,7 +3,7 @@
  * recently viewed map tiles so maps you have opened before still show offline.
  * Bump CACHE_VERSION whenever any precached file changes.
  */
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const SHELL_CACHE = `shell-${CACHE_VERSION}`;
 const TILE_CACHE = 'tiles';
 const MAX_TILES = 400;
@@ -11,10 +11,12 @@ const TILE_HOST = 'tile.openstreetmap.org';
 
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest',
-  'css/base.css', 'css/components.css',
+  'css/base.css', 'css/components.css', 'css/golf.css',
   'vendor/leaflet/leaflet.css', 'vendor/leaflet/leaflet.js',
   'js/app.js', 'js/ui.js', 'js/map.js', 'js/lib/geo.js', 'js/lib/catalog.js',
-  'js/views/crawls.js', 'js/views/directory.js',
+  'js/views/crawls.js', 'js/views/directory.js', 'js/views/wheel.js', 'js/views/golf.js',
+  'js/views/golf-setup.js', 'js/views/golf-hole.js', 'js/views/golf-board.js',
+  'js/lib/golf.js', 'js/lib/golf-game.js', 'data/golf-rules.js',
   'data/crawls.js', 'data/nightlife-city.js', 'data/nightlife-coast.js', 'data/restaurants.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];

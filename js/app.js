@@ -1,10 +1,11 @@
 /**
  * App entry: hash router, tab bar highlighting and service worker registration.
- * Routes: #/crawls, #/crawl/<id>, #/nightlife, #/food.
+ * Routes: #/crawls, #/crawl/<id>, #/nightlife, #/food, #/golf/...
  */
 import { NIGHTLIFE, RESTAURANTS, NIGHTLIFE_TYPES, FOOD_TYPES } from './lib/catalog.js';
 import { renderCrawlList, renderCrawlDetail } from './views/crawls.js';
 import { renderDirectory } from './views/directory.js';
+import { renderGolf } from './views/golf.js';
 import { destroyMap } from './map.js';
 
 const DEFAULT_ROUTE = '#/crawls';
@@ -31,9 +32,10 @@ const directoryState = {
 const root = document.getElementById('view');
 
 function render() {
-  const [section, id] = (window.location.hash || DEFAULT_ROUTE).slice(2).split('/');
+  const [section, id, ...rest] = (window.location.hash || DEFAULT_ROUTE).slice(2).split('/');
   destroyMap();
-  if (section === 'crawl' && id) renderCrawlDetail(root, decodeURIComponent(id));
+  if (section === 'golf') renderGolf(root, [id, ...rest]);
+  else if (section === 'crawl' && id) renderCrawlDetail(root, decodeURIComponent(id));
   else if (section === 'nightlife') renderDirectory(root, NIGHTLIFE_CONFIG, directoryState.nightlife);
   else if (section === 'food') renderDirectory(root, FOOD_CONFIG, directoryState.food);
   else renderCrawlList(root);
